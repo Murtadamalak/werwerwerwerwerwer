@@ -1,0 +1,36 @@
+
+<div class="min-h-screen bg-gray-100 flex flex-col">
+  <header class="bg-white shadow-md no-print">
+    <nav class="container mx-auto px-6 py-3">
+      <div class="flex items-center justify-between">
+        <div class="text-xl font-semibold text-gray-700">
+          <a class="text-sky-600 hover:text-sky-800" href="#">🎓 نظام الأقساط الطلابية</a>
+        </div>
+        <div class="flex items-center space-i-4">
+          @for (link of navLinks; track link.path) {
+            <a [routerLink]="link.path" routerLinkActive="text-sky-600 border-b-2 border-sky-600"
+               [routerLinkActiveOptions]="{exact: link.path === '/'}"
+               class="flex items-center space-i-2 px-3 py-2 text-gray-600 hover:text-sky-600 transition-colors duration-300">
+              <span [innerHTML]="getIcon(link.icon)"></span>
+              <span>{{ link.label }}</span>
+            </a>
+          }
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow container mx-auto p-6">
+    <router-outlet></router-outlet>
+  </main>
+  
+  @if (notificationMessage()) {
+    <div class="fixed bottom-5 left-5 bg-green-500 text-white py-3 px-6 rounded-lg shadow-xl animate-bounce">
+      {{ notificationMessage() }}
+    </div>
+  }
+
+  <footer class="bg-white py-4 text-center text-sm text-gray-500 no-print">
+    تم التطوير بواسطة مرتضى علاء © 2026 
+  </footer>
+</div>

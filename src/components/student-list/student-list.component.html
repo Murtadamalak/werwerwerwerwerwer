@@ -1,0 +1,59 @@
+
+<div class="bg-white p-8 rounded-xl shadow-lg">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-sky-700">قائمة الطلاب</h1>
+    <a routerLink="/student/add" class="bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 transition-colors">
+      إضافة طالب جديد
+    </a>
+  </div>
+
+  @if (studentsWithCalculations().length > 0) {
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-right text-gray-500">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+          <tr>
+            <th scope="col" class="px-6 py-3">#</th>
+            <th scope="col" class="px-6 py-3 cursor-pointer hover:bg-gray-100" (click)="applySort('name')">
+              اسم الطالب @if(sortKey() === 'name') { <span>{{ sortDirection() === 'asc' ? '🔼' : '🔽' }}</span> }
+            </th>
+            <th scope="col" class="px-6 py-3 cursor-pointer hover:bg-gray-100" (click)="applySort('class')">
+              الصف @if(sortKey() === 'class') { <span>{{ sortDirection() === 'asc' ? '🔼' : '🔽' }}</span> }
+            </th>
+            <th scope="col" class="px-6 py-3 cursor-pointer hover:bg-gray-100" (click)="applySort('totalFee')">
+              القسط الكلي @if(sortKey() === 'totalFee') { <span>{{ sortDirection() === 'asc' ? '🔼' : '🔽' }}</span> }
+            </th>
+            <th scope="col" class="px-6 py-3 cursor-pointer hover:bg-gray-100" (click)="applySort('totalPaid')">
+              المبلغ الواصل @if(sortKey() === 'totalPaid') { <span>{{ sortDirection() === 'asc' ? '🔼' : '🔽' }}</span> }
+            </th>
+            <th scope="col" class="px-6 py-3 cursor-pointer hover:bg-gray-100" (click)="applySort('remaining')">
+              المبلغ المتبقي @if(sortKey() === 'remaining') { <span>{{ sortDirection() === 'asc' ? '🔼' : '🔽' }}</span> }
+            </th>
+            <th scope="col" class="px-6 py-3">ملاحظات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of sortedStudents(); track student.id; let i = $index) {
+            <tr class="bg-white border-b hover:bg-gray-100 cursor-pointer transition-colors duration-200" (click)="viewStudent(student.id)">
+              <td class="px-6 py-4">{{ i + 1 }}</td>
+              <th scope="row" class="px-6 py-4 font-medium text-sky-600 whitespace-nowrap">
+                {{ student.name }}
+              </th>
+              <td class="px-6 py-4">{{ student.class }}</td>
+              <td class="px-6 py-4">{{ formatCurrency(student.totalFee) }}</td>
+              <td class="px-6 py-4 text-green-600 font-semibold">{{ formatCurrency(student.totalPaid) }}</td>
+              <td class="px-6 py-4 text-red-600 font-semibold">{{ formatCurrency(student.remaining) }}</td>
+              <td class="px-6 py-4">{{ student.notes || '-' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="text-center py-12 text-gray-500">
+      <p>لا يوجد طلاب مسجلون حالياً.</p>
+      <a routerLink="/student/add" class="mt-4 inline-block bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 transition-colors">
+        أضف أول طالب
+      </a>
+    </div>
+  }
+</div>

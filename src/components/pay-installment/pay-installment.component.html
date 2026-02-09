@@ -1,0 +1,70 @@
+
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+  <h1 class="text-3xl font-bold text-sky-700 mb-6 border-b pb-4">تسديد قسط شهري</h1>
+
+  @if (!selectedStudent()) {
+    <div>
+      <div class="mb-4">
+        <label for="search" class="block mb-2 text-sm font-medium text-gray-900">ابحث أو اختر طالباً من القائمة</label>
+        <input type="text" id="search" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5"
+               placeholder="اكتب جزء من اسم الطالب لتصفية القائمة...">
+      </div>
+      
+      <div class="mt-4 max-h-96 overflow-y-auto border rounded-lg">
+        <ul class="divide-y divide-gray-200">
+          @for (student of filteredStudents(); track student.id) {
+            <li (click)="selectStudent(student)" class="p-4 cursor-pointer hover:bg-sky-50 flex justify-between items-center transition-colors">
+              <div>
+                <p class="font-semibold text-gray-800">{{ student.name }}</p>
+                <p class="text-sm text-gray-500">{{ student.class }}</p>
+              </div>
+              <span class="text-sm text-sky-500 font-semibold">اختر</span>
+            </li>
+          } @empty {
+            <li class="p-4 text-center text-gray-500">
+                لا يوجد طلاب يطابقون البحث.
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  } @else {
+    <div>
+      <div class="mb-6 p-4 bg-sky-50 rounded-lg">
+        <h2 class="text-xl font-semibold text-sky-800">{{ selectedStudent()?.name }}</h2>
+        <p class="text-sm text-gray-600">{{ selectedStudent()?.class }}</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        @for (inst of selectedStudent()?.installments; track $index) {
+          <div>
+            <label class="block mb-1 text-sm font-medium text-gray-700">الشهر {{ $index + 1 }}</label>
+            <input type="number" [value]="inst.amount" (change)="updateInstallment($index, $event)"
+                   class="w-full p-2 border border-gray-300 rounded-md text-center focus:ring-sky-500 focus:border-sky-500 bg-white text-gray-900 shadow-sm">
+          </div>
+        }
+        <!-- Add Month Button -->
+        <div class="flex items-end">
+             <button (click)="addInstallment()" class="w-full p-2 border-2 border-dashed border-sky-300 rounded-md text-sky-600 hover:bg-sky-50 flex items-center justify-center transition-colors h-[42px] mb-[1px]">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 ml-1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                إضافة شهر
+             </button>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t pt-4 flex justify-between items-center">
+        <div class="text-lg">
+            <span class="font-semibold">المجموع الواصل الجديد:</span>
+            <span class="font-bold text-green-600">{{ formatCurrency(totalPaid()) }}</span>
+        </div>
+        <div class="space-i-2">
+            <button (click)="cancel()" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">إلغاء</button>
+            <button (click)="savePayments()" class="bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition-colors">حفظ الدفعات</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
